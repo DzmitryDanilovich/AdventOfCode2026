@@ -1,0 +1,15 @@
+{
+    "name": "AdventOfCode2026",
+    "type": "module",
+
+    "scripts": {
+        "start": "node start.ts",
+        "createNew": "node createNew.ts",
+        "checkTypes": "tsc"
+    },
+
+    "dependencies": {
+        "typescript": "7.0.2",
+        "@types/node": "26.6.11"
+    }
+}
