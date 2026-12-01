@@ -1,4 +1,4 @@
-export const solve = (input: string): number => {
+export const solve = (input: string, order: number = 1): number => {
     const ids: string[] = input.split('\n').filter(id => !!id);
 
     const counts: Map<string, number> = new Map();
@@ -9,7 +9,7 @@ export const solve = (input: string): number => {
     }
 
     return [...counts.entries()]
-        .sort((a, b) => b[1] - a[1])
+        .sort((a, b) => (b[1] - a[1]) * order)
         .slice(0, 3)
         .reduce((acc, count) => acc * +count[0], 1);
 }
