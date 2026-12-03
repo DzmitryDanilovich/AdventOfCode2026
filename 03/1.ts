@@ -1,6 +1,6 @@
-type Cell = '#' | '.';
+export type Cell = '#' | '.';
 
-const parseInput = (input: string): Cell[][] => input
+export const parseInput = (input: string): Cell[][] => input
     .trim()
     .split('\n')
     .map(
