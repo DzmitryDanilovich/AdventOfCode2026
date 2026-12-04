@@ -1,6 +1,6 @@
 const INSTRUCTIONS = ['r', 'o', 'y', 'g', 'b', 'v'] as const;
 type Instruction = (typeof INSTRUCTIONS)[number];
-type InstructionSlot = Instruction | '?';
+export type InstructionSlot = Instruction | '?';
 
 const parseInput = (input: string): InstructionSlot[][] => input
     .trim()
@@ -33,7 +33,7 @@ const findPossibleSizes = (code: InstructionSlot[], index: number, possibleSizes
     return sizes;
 };
 
-const getMinimalInstructionsCount = (code: InstructionSlot[]): number => {
+export const getMinimalInstructionsCount = (code: InstructionSlot[]): number => {
     let possibleSizes = [...code.keys().map(i => i + 1)];
 
     for (let i = 0; i < code.length; i++) {
