@@ -141,12 +141,12 @@ const handleOperationMap: HandleOperationMap = {
     'bksp': handleBackspace,
 };
 
-const handleOperation = <K extends Operations>(
+export const handleOperation = <K extends Operations>(
     operation: TypedOperation<K>,
     currentState: string
 ) => handleOperationMap[operation.type](operation, currentState);
 
-const parseInput = (input: string): Operation[] => input
+export const parseInput = (input: string): Operation[] => input
     .trim()
     .split(' ')
     .map(parseOperation);
