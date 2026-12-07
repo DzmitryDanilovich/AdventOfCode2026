@@ -1,4 +1,4 @@
-type ConnectionMap = Map<number, Set<number>>;
+export type ConnectionMap = Map<number, Set<number>>;
 
 interface Connection {
     fromId: number;
@@ -18,7 +18,7 @@ const parseConnection = (connectionString: string): Connection => {
     }
 };
 
-const parseInput = (input: string): ConnectionMap => {
+export const parseInput = (input: string): ConnectionMap => {
     const connectionMap = new Map<number, Set<number>>();
     
     const connections = input
@@ -45,7 +45,7 @@ const parseInput = (input: string): ConnectionMap => {
     return connectionMap;
 };
 
-const findCornerLight = (connectionMap: ConnectionMap): number => {
+export const findCornerLight = (connectionMap: ConnectionMap): number => {
     for (const [id] of connectionMap.entries()) {
         if (connectionMap.get(id)?.size === 2) {
             return id;
