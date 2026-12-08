@@ -27,4 +27,11 @@ if (!isSolutionModule(module)) {
     throw new Error(`./${dayNumber}/${partNumber}.ts must export a function named "solve"`);
 }
 
-console.log(module.solve(input));
+const startTime = performance.now();
+const result = module.solve(input);
+const endTime = performance.now();
+
+console.log('');
+console.log(result)
+console.log('');
+console.log(`${((endTime - startTime) / 1000).toFixed(4)}s`);
