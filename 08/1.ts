@@ -42,3 +42,7 @@ export const solve = (input: string): string => {
         .slice(parsedInput.passwordStart - 1, requiredSeedLength - 1)
         .join('');
 };
+
+export {
+    parseInput,
+};
