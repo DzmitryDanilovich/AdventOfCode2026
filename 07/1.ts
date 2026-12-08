@@ -317,3 +317,8 @@ export const solve = (input: string): string => {
 
     return `${coordinates[0]},${coordinates[1]}`;
 };
+
+export {
+    type Instruction,
+    parseInput
+};
