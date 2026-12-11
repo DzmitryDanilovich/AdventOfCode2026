@@ -161,12 +161,14 @@ const defineNeighborType = (adjacentCell: Shape, direction: DirectionSymbol): Ne
 interface LookAroundResult {
     obstructions: DirectionSymbol[],
     traces: DirectionSymbol[],
+    damaged: DirectionSymbol[]
 };
 
 const lookAround = (row: number, col: number, mainboard: Shape[][]) => {
     const result: LookAroundResult = {
         obstructions: [],
         traces: [],
+        damaged: [],
     }
 
     for (const direction of DIRECTION_SYMBOLS) {
@@ -182,6 +184,10 @@ const lookAround = (row: number, col: number, mainboard: Shape[][]) => {
 
         if (neighborType === 'trace') {
             result.traces.push(direction);
+        }
+
+        if (neighborType === 'damaged') {
+            result.damaged.push(direction);
         }
     }
 
@@ -212,6 +218,14 @@ const deduce = (row: number, col: number, mainboard: Shape[][]): void => {
     }
 };
 
+const partiallyRepair = (mainboard: Shape[][]) => {
+    for (let row = 0; row < mainboard.length; row++) {
+        for (let col = 0; col < mainboard[row].length; col++) {
+            deduce(row, col, mainboard);
+        }
+    }
+};
+
 const calculatePrintingTime = (mainboard: Shape[][]): number => {
     let result: number = 0;
 
@@ -227,11 +241,19 @@ const calculatePrintingTime = (mainboard: Shape[][]): number => {
 export const solve = (input: string): number => {
     const mainboard = parseInput(input);
 
-    for (let row = 0; row < mainboard.length; row++) {
-        for (let col = 0; col < mainboard[row].length; col++) {
-            deduce(row, col, mainboard);
-        }
-    }
+    partiallyRepair(mainboard);
 
     return calculatePrintingTime(mainboard);
 };
+
+export {
+    type DirectionSymbol,
+    type Shape,
+    getShape,
+    directionVectors,
+    oppositeDirections,
+    lookAround,
+    parseInput,
+    partiallyRepair,
+    calculatePrintingTime
+}
