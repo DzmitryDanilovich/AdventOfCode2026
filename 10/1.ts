@@ -101,3 +101,10 @@ export const solve = (input: string): number => {
 
     return result;
 };
+
+export {
+    type TileSymbol,
+    DIRECTIONS,
+    type Direction,
+    move,
+};
