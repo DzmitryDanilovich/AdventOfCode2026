@@ -66,3 +66,8 @@ export const solve = (input: string): number => {
 
     return expresiions.reduce((acc, expression) => expression(acc), 2026);
 };
+
+export {
+    type OperationType,
+    type ConditionType,
+};
